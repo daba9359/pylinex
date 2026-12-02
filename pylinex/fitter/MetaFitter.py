@@ -162,7 +162,7 @@ class MetaFitter(Fitter, VariableGrid, QuantityFinder, Savable):
                                  "MetaFitter must have can_index_by_string " +\
                                  "be True.")
     
-    def minimize_quantity(self, index=0, which_data=None, verbose=True):
+    def minimize_quantity(self, index=0, which_data=None, verbose=False):
         """
         Minimizes the quantity associated with the given index and returns the
         Fitter from that given set of subbasis subsets.

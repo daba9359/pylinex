@@ -458,8 +458,19 @@ class LeastSquareFitter(object):
         input parameters which will be used as an input for sophisticated
         algorithms.
         """
-        draw = self.prior_set.draw()
-        return np.array([draw[parameter] for parameter in self.parameters])
+        # draw = lambda lower,upper: np.random.uniform(lower,upper)
+        # draw = self.prior_set.draw()
+        # return np.array([draw[parameter] for parameter in self.parameters])
+
+        ### This is added by David W. Barker in Feb 2026 to avoid calling Distribution class draw function in distpy, 
+        # which does not work. For some reason it is not calling the draw function from the Distribution sub-class
+        draw = np.array([])
+        draw_function = lambda lower,upper: np.random.uniform(lower,upper)
+        for i,parameter in enumerate(self.parameters):
+            draw = np.append(draw,draw_function(self.prior_set.bounds[parameter][0],\
+                                                self.prior_set.bounds[parameter][1]))
+        return draw
+
     
     @property
     def bounds(self):

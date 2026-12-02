@@ -742,7 +742,7 @@ class Fitter(BaseFitter, Savable):
         if not hasattr(self, '_likelihood_significance_difference'):
             mean_sum = self.weight(self.channel_mean + self.data -\
                 (2 * self.basis_sum.translation), -1)
-            mean_difference = (self.channel_mean - self.data) / error_to_divide
+            mean_difference = (self.channel_mean - self.data) / self.error
             if self.multiple_data_curves:
                 self._likelihood_significance_difference =\
                     np.sum(mean_sum * mean_difference, axis=1)
@@ -1756,4 +1756,5 @@ class Fitter(BaseFitter, Savable):
             pl.show()
         else:
             return ax
+
 

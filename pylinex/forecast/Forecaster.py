@@ -19,6 +19,7 @@ import numpy as np
 import scipy.stats as stats
 import matplotlib.pyplot as pl
 from distpy import ChiSquaredDistribution
+from tqdm import tqdm
 from ..util import sequence_types, create_hdf5_dataset, get_hdf5_value
 from ..expander import NullExpander
 from ..quantity import CompiledQuantity, FunctionQuantity
@@ -223,7 +224,7 @@ class Forecaster(object):
                 np.random.randint(0, len(curve_set), ncurves))
         data_curves =\
             np.random.normal(0, 1, (ncurves, len(error))) * error[np.newaxis,:]
-        for iset in range(nsets):
+        for iset in tqdm(range(nsets)):   # may want to make the tqdm progress bar optional
             expander = expanders[iset]
             curve_set = curve_sets[iset]
             indices = curve_set_indices[iset]

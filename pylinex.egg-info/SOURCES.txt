@@ -1,4 +1,5 @@
 LICENSE
+README.rst
 README.txt
 setup.py
 pylinex.egg-info/PKG-INFO
